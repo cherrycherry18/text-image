@@ -1,0 +1,110 @@
+{% extends 'admins/adminbase.html' %}
+{% load static %}
+{% block contents %}
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f9f9f9;
+    }
+
+    h2 {
+        font-weight: bold;
+        color: #8B0000;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .table-container {
+        padding: 20px;
+        background-color: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        margin-top: 20px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+
+    th, td {
+        padding: 12px;
+        text-align: center;
+        border-bottom: 1px solid #ddd;
+    }
+
+    th {
+        background-color: #ff69b4;
+        color: white;
+        font-weight: bold;
+    }
+
+    tr:hover {
+        background-color: #f1f1f1;
+    }
+
+    td a {
+        color: #1a73e8;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    td a:hover {
+        text-decoration: underline;
+    }
+
+    .btn-link {
+        background-color: transparent;
+        border: none;
+        color: #1a73e8;
+        cursor: pointer;
+    }
+
+    .btn-link:hover {
+        color: #0056b3;
+        text-decoration: underline;
+    }
+</style>
+
+<section>
+    <div class="table-container">
+        <h2>View RegisterUser Details</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>S.No</th>
+                    <th>Name</th>
+                    <th>Login ID</th>
+                    <th>Mobile</th>
+                    <th>Email</th>
+                    <th>Locality</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in data %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ i.name }}</td>
+                    <td>{{ i.loginid }}</td>
+                    <td>{{ i.mobile }}</td>
+                    <td>{{ i.email }}</td>
+                    <td>{{ i.locality }}</td>
+                    <td>{{ i.status }}</td>
+                    {% if i.status == 'waiting' %}
+                    <td><a class="btn-link" href="/ActivaUsers/?uid={{ i.id }}">Activate</a></td>
+                    {% else %}
+                    <td>
+                        Activated /
+                        <a class="btn-link" href="/DeleteUsers/?uid={{ i.id }}">Delete</a>
+                    </td>
+                    {% endif %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
